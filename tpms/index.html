@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,12 +36,19 @@
         radial-gradient(1200px 600px at 50% -150px, rgba(79,195,247,.18), transparent 70%),
         var(--bg);
       color:var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       line-height:1.55;
     }
 
-    a{ color:var(--accent); text-decoration:none; cursor:pointer; }
-    a:hover{ text-decoration:underline; }
+    a{
+      color:var(--accent);
+      text-decoration:none;
+      cursor:pointer;
+    }
+
+    a:hover{
+      text-decoration:underline;
+    }
 
     .container{
       max-width:var(--max);
@@ -57,6 +65,7 @@
       background:rgba(0,0,0,.55);
       border-bottom:1px solid var(--border);
     }
+
     .nav-inner{
       display:flex;
       align-items:center;
@@ -72,12 +81,20 @@
       align-items:center;
       gap:12px;
     }
+
     .brand img{
       height:36px;
       width:auto;
     }
-    .brand b{ font-size:.98rem; }
-    .brand span{ color:var(--muted2); font-size:.85rem; }
+
+    .brand b{
+      font-size:.98rem;
+    }
+
+    .brand span{
+      color:var(--muted2);
+      font-size:.85rem;
+    }
 
     .nav-links{
       display:flex;
@@ -85,12 +102,14 @@
       flex-wrap:wrap;
       align-items:center;
     }
+
     .nav-links a{
       color:var(--muted);
       font-size:.92rem;
       padding:6px 10px;
       border-radius:10px;
     }
+
     .nav-links a:hover{
       color:var(--text);
       background:rgba(255,255,255,.06);
@@ -102,16 +121,19 @@
       padding:40px 0 22px;
       text-align:center;
     }
+
     .hero-logo{
       max-width:220px;
       width:100%;
       margin:0 auto 18px;
       display:block;
     }
+
     .cta{
       display:flex;
       justify-content:center;
     }
+
     .btn{
       padding:11px 18px;
       border-radius:12px;
@@ -122,6 +144,7 @@
       box-shadow:var(--shadow);
       cursor:pointer;
     }
+
     .btn.primary{
       background:rgba(79,195,247,.14);
       border-color:rgba(79,195,247,.35);
@@ -134,8 +157,11 @@
       gap:14px;
       margin-top:18px;
     }
+
     @media (max-width:900px){
-      .grid{ grid-template-columns:1fr; }
+      .grid{
+        grid-template-columns:1fr;
+      }
     }
 
     .card{
@@ -146,10 +172,31 @@
       box-shadow:var(--shadow);
     }
 
-    /* Sensor image hover glow */
-    .sensor-link img{
-      transition: box-shadow .25s ease, transform .25s ease;
+    /* Sensor image layout */
+    .sensor-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      align-items:center;
+      margin:10px auto 12px;
+      max-width:452px;
     }
+
+    .sensor-link{
+      display:block;
+      min-width:0;
+    }
+
+    .sensor-link img{
+      width:100%;
+      display:block;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+      transition:box-shadow .25s ease, transform .25s ease;
+    }
+
+    /* Sensor image hover glow */
     .sensor-link:hover img{
       box-shadow:0 0 18px rgba(79,195,247,.55);
       transform:translateY(-1px);
@@ -166,6 +213,7 @@
       z-index:999;
       padding:20px;
     }
+
     .modal-content{
       background:#000;
       border:1px solid var(--border);
@@ -175,12 +223,14 @@
       aspect-ratio:16/9;
       position:relative;
     }
+
     .modal-content iframe{
       width:100%;
       height:100%;
       border:0;
       border-radius:16px;
     }
+
     .modal-close{
       position:absolute;
       top:-14px;
@@ -206,7 +256,10 @@
       border:1px solid var(--border);
       border-radius:var(--radius);
     }
-    .social img{ height:40px; }
+
+    .social img{
+      height:40px;
+    }
 
     footer{
       margin:22px 0 30px;
@@ -221,6 +274,7 @@
       background:var(--border);
       border:0;
     }
+
   </style>
 </head>
 
@@ -228,6 +282,7 @@
 
 <div class="nav">
   <div class="nav-inner">
+
     <div class="brand">
       <img src="/TPMS.png" alt="Joe’s TPMS Logo">
       <div>
@@ -237,11 +292,22 @@
     </div>
 
     <div class="nav-links">
-      <a href="https://a.aliexpress.com/_mLmIHWJ" target="_blank">Sensors</a>
-      <a onclick="openModal()">Instructional video</a>
-      <a href="https://play.google.com/store/apps/details?id=com.joesgarage2023.tpms" target="_blank">
+
+      <a href="https://a.aliexpress.com/_mLmIHWJ"
+         target="_blank"
+         rel="noopener noreferrer">
+        Sensors
+      </a>
+
+      <a onclick="openModal()">
+        Instructional video
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.joesgarage2023.tpms"
+         target="_blank">
         Google Play
       </a>
+
     </div>
   </div>
 </div>
@@ -249,106 +315,168 @@
 <main class="container">
 
   <section class="hero">
-    <img src="/TPMS.png" alt="Joe’s TPMS Logo" class="hero-logo">
+
+    <img src="/TPMS.png"
+         alt="Joe’s TPMS Logo"
+         class="hero-logo">
+
     <div class="cta">
+
       <a class="btn primary"
          href="https://play.google.com/store/apps/details?id=com.joesgarage2023.tpms"
          target="_blank">
         Download on Google Play
       </a>
+
     </div>
   </section>
 
   <hr class="divider">
 
   <section class="grid">
+
+    <!-- Compatible Sensors -->
     <div class="card" id="sensors">
+
       <h2>Compatible Bluetooth TPMS Sensors</h2>
+
       <p>
         Supported BLE sensor names:
-         BR, AI-8000, SY-4300, FBB0, A827, tsTPMS.
+        BR, AI-8000, SY-4300, FBB0, A827, tsTPMS.
       </p>
-      <a class="sensor-link" href="https://a.aliexpress.com/_mLmIHWJ" target="_blank">
-        <img
-          src="/sensors4.jpg"
-          alt="Compatible Bluetooth TPMS sensors"
-          style="
-            width:100%;
-            max-width:220px;
-            display:block;
-            margin:10px auto 12px;
-            border-radius:12px;
-            border:1px solid rgba(255,255,255,.12);
-            cursor:pointer;
-          "
-        >
-      </a>
+
+      <div class="sensor-grid">
+
+        <!-- External BLE Sensors -->
+        <a class="sensor-link"
+           href="https://a.aliexpress.com/_mLmIHWJ"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <img
+            src="/sensors4.jpg"
+            alt="External Bluetooth TPMS sensors"
+          >
+
+        </a>
+
+        <!-- Internal BLE Sensors -->
+        <a class="sensor-link"
+           href="https://a.aliexpress.com/_bR9zPKRQ"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <img
+            src="/internalble.jpeg"
+            alt="Internal Bluetooth TPMS sensors"
+          >
+
+        </a>
+
+      </div>
+
       <p style="color:var(--muted2); font-size:.9rem; margin-top:10px;">
-        Disclaimer: Joe’s TPMS is not affiliated with AliExpress, the online seller, or the sensor manufacturer.
+        Disclaimer: Joe’s TPMS is not affiliated with AliExpress,
+        the online seller, or the sensor manufacturer.
       </p>
-      <button class="btn" style="margin-top:10px;" onclick="openModal()">
+
+      <button class="btn"
+              style="margin-top:10px;"
+              onclick="openModal()">
         Watch Instructional Video
       </button>
+
     </div>
 
-   <div class="card">
-  <h2>About the App</h2>
+    <!-- About the App -->
+    <div class="card">
 
-  <p>
-    Joe’s TPMS is a free Android application designed to monitor tire pressure
-    using supported Bluetooth Low Energy (BLE) TPMS sensors.
-    The app provides real-time pressure data and visual status indicators
-    to help drivers maintain proper tire inflation.
-  </p>
+      <h2>About the App</h2>
 
-  <p>
-    Users can create vehicle profiles, assign individual sensors to tire
-    positions, and configure custom alert thresholds for low and high pressure alerts.
-  </p>
+      <p>
+        Joe’s TPMS is a free Android application designed to monitor tire pressure
+        using supported Bluetooth Low Energy (BLE) TPMS sensors.
+        The app provides real-time pressure data and visual status indicators
+        to help drivers maintain proper tire inflation.
+      </p>
 
-  <p>
-    Joe’s TPMS also supports Android Auto, allowing compatible vehicles
-    to display tire pressure information directly on the car’s infotainment
-    screen for safer, hands-free monitoring while driving.
-  </p>
+      <p>
+        Users can create vehicle profiles, assign individual sensors to tire
+        positions, and configure custom alert thresholds for low and high pressure alerts.
+      </p>
 
-  <p>
-    Join the tester group to test the latest updates and features.
-  </p>
+      <p>
+        Joe’s TPMS also supports Android Auto, allowing compatible vehicles
+        to display tire pressure information directly on the car’s infotainment
+        screen for safer, hands-free monitoring while driving.
+      </p>
 
-  <a
-    class="btn"
-    style="margin-top:10px; display:inline-block;"
-    href="https://groups.google.com/g/joes-tpms-tester-group"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Join Tester Group
-  </a>
-</div>
+      <p>
+        Join the tester group to test the latest updates and features.
+      </p>
+
+      <a class="btn"
+         style="margin-top:10px; display:inline-block;"
+         href="https://groups.google.com/g/joes-tpms-tester-group"
+         target="_blank"
+         rel="noopener noreferrer">
+        Join Tester Group
+      </a>
+
+    </div>
+
   </section>
 
   <!-- Screenshots -->
   <section style="margin-top:28px;">
-    <h2 style="margin-bottom:14px;">Screenshots</h2>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
-      <img src="/20251019_134609.jpg" loading="lazy" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
-      <img src="/IMG-20251021-WA0009.jpg" loading="lazy" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
-      <img src="/IMG-20251126-WA0016.jpg" loading="lazy" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
-      <img src="/Screenshot_20251205_145205_TPMS.jpg" loading="lazy" style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
+
+    <h2 style="margin-bottom:14px;">
+      Screenshots
+    </h2>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:14px;
+    ">
+
+      <img src="/20251019_134609.jpg"
+           loading="lazy"
+           style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
+
+      <img src="/IMG-20251021-WA0009.jpg"
+           loading="lazy"
+           style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
+
+      <img src="/IMG-20251126-WA0016.jpg"
+           loading="lazy"
+           style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
+
+      <img src="/Screenshot_20251205_145205_TPMS.jpg"
+           loading="lazy"
+           style="width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.12);">
+
     </div>
+
   </section>
 
+  <!-- Social Links -->
   <section class="social">
-    <a href="https://www.instagram.com/joes_garage2023" target="_blank">
+
+    <a href="https://www.instagram.com/joes_garage2023"
+       target="_blank">
       <img src="/instagram.png" alt="Instagram">
     </a>
-    <a href="https://play.google.com/store/apps/details?id=com.joesgarage2023.tpms" target="_blank">
+
+    <a href="https://play.google.com/store/apps/details?id=com.joesgarage2023.tpms"
+       target="_blank">
       <img src="/TPMS.png" alt="Google Play">
     </a>
+
     <a onclick="openModal()">
       <img src="/youtube.png" alt="YouTube">
     </a>
+
   </section>
 
   <footer>
@@ -359,27 +487,40 @@
 
 </main>
 
-<!-- Modal -->
-<div class="modal" id="videoModal" onclick="closeModal(event)">
+<!-- Video Modal -->
+<div class="modal"
+     id="videoModal"
+     onclick="closeModal(event)">
+
   <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <iframe src="https://www.youtube.com/embed/DjFvIs5jUjI"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
+
+    <button class="modal-close"
+            onclick="closeModal()">
+      ×
+    </button>
+
+    <iframe
+      src="https://www.youtube.com/embed/DjFvIs5jUjI"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+
   </div>
+
 </div>
 
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
 
   function openModal(){
     document.getElementById("videoModal").style.display = "flex";
   }
+
   function closeModal(e){
     if(!e || e.target.id === "videoModal"){
       document.getElementById("videoModal").style.display = "none";
     }
   }
+
 </script>
 
 </body>
